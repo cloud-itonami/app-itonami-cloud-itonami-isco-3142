@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-314-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3142",
+  "ontologySha256": "9188050135ef170db9c8b4822ff67fb409baadb41eb0c488480e278f72796cdd",
+  "ontologyMetadataSha256": "dec0159a02b538763e3709ffa088b3bfd36c26a746fb3e0222a03b56f5e10142",
+  "sdkTreeSha256": "e2ff929a542c7604ea9bbf19dc3402e73c5bda97677477582e75e44116656511",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d7f6049942b22bf46ca2aa5e9406aaa2d84e70006c3f6bc752b760359d067a22"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1acada6b883130676bb82a96babb5628873fb3aacda0bb7dc61eb817cef8dcfe"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0e4a4a7f2af9738c86e2cdb4c5b329c527e6c5a74a74d1db39c2fb3e59216c94"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateRiskFlag.ts",
+      "sha256": "c5e1f8bb9401a27501fa70490124b37ff0a35d9d32d7727bfabb38e578979d7a"
+    },
+    {
+      "path": "sdk/ontology/actions/gateProposalDecision.ts",
+      "sha256": "6ef63c8e74bbcf95c26d171e501f6cae130087a70bcc31ca2da161f5998f1ca5"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveRiskEscalation.ts",
+      "sha256": "d73da46d41e3b0fab7815c60593cb5f629cdb7e3fadacda0ddfd794b73fd85f2"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleSiteVisit.ts",
+      "sha256": "1b5876abd76abba419485536eb22066da82d4c72df6f5b00bcc19bdeb019ca40"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFieldProposal.ts",
+      "sha256": "b338da4c354eca4e1aa8ccdfc0d363c5090eadb5f8d75ee736f9d4a6249f5dc5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d360a5ff51258bd363b89e024f13bc7f0b5c9d0881eb3dc8dacf37c622c7e2a3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0ddbfeb163ac9f72a181f667b546d35640a016b47b1b110680ece8ba68f7502e"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmRegistry.ts",
+      "sha256": "640138479d7594540bf8d118c93c1b2285c43de4c3b2cee7266ac95de360bab7"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldProposal.ts",
+      "sha256": "a03b51f9de64dc36c1d457925510db94c47821ee2239bef99f8702a3fa264eea"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "fc4d401c49322c3e60a3b4014e398b7810df993884765797c989e8781fbcd174"
+    },
+    {
+      "path": "sdk/ontology/objects/RiskEscalation.ts",
+      "sha256": "f695baa20197cd2a510d5f5473b91b17a84faeb2d10481f85743fb0dfecda60e"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteVisitSchedule.ts",
+      "sha256": "fbee79060b1f857a8b0efd9c578f492ca77dadc430fe1bc6c86a3f6a526d0187"
+    },
+    {
+      "path": "sdk/ontology/objects/TechnicianProfile.ts",
+      "sha256": "7f7a597aeb79db9820ddb5f5631e6b800a16665cc94ea3a8389103f2f2494eeb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

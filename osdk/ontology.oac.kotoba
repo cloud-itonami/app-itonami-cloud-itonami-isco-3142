@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3142
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.agritechnicianisco3142.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3142")
+  (:iri-base "https://itonami.cloud/ns/agri-technician-isco-3142#")
+
+  (class :agri-technician-isco-3142/FarmRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/farmName :agri-technician-isco-3142/regionCode :agri-technician-isco-3142/totalAreaHectares :agri-technician-isco-3142/registrationDate :agri-technician-isco-3142/isActive])
+    (:invariant "All proposals are proposals only; no action is ever directly actuated by the governor or the actor.")
+    (:meaning "Foundational invariant"))
+
+  (class :agri-technician-isco-3142/TechnicianProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/technicianName :agri-technician-isco-3142/iscoCode :agri-technician-isco-3142/certificationLevel :agri-technician-isco-3142/yearsOfService :agri-technician-isco-3142/lastActiveDate])
+    (:invariant "Every FieldProposal must receive a GovernorDecision before any downstream action; risk-critical proposals require human sign-off.")
+    (:meaning "Governance invariant"))
+
+  (class :agri-technician-isco-3142/FieldProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/proposalType :agri-technician-isco-3142/description :agri-technician-isco-3142/riskLevel :agri-technician-isco-3142/submittedAt :agri-technician-isco-3142/requiresSignOff])
+    (:invariant "Once a FieldProposal is submitted, its core fields (proposalType, description, riskLevel) are immutable; only status and linked decisions ma")
+    (:meaning "Data integrity invariant"))
+
+  (class :agri-technician-isco-3142/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/decisionOutcome :agri-technician-isco-3142/governorRationale :agri-technician-isco-3142/decidedAt :agri-technician-isco-3142/escalationRequired])
+    (:invariant "A RiskEscalation cannot be resolved unless it is linked to a GovernorDecision with escalationRequired=true.")
+    (:meaning "Safety invariant"))
+
+  (class :agri-technician-isco-3142/RiskEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/severity :agri-technician-isco-3142/escalatedAt :agri-technician-isco-3142/resolvedAt :agri-technician-isco-3142/isResolved])
+    (:invariant "A FieldProposal must be associated with exactly one FarmRegistry and exactly one TechnicianProfile.")
+    (:meaning "Relationship invariant"))
+
+  (class :agri-technician-isco-3142/SiteVisitSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:agri-technician-isco-3142/DomainGovernedArtifact])
+    (:primary-key :agri-technician-isco-3142/entityId)
+    (:required [:agri-technician-isco-3142/entityId :agri-technician-isco-3142/scheduledDate :agri-technician-isco-3142/visitPurpose :agri-technician-isco-3142/estimatedDurationMinutes :agri-technician-isco-3142/visitConfirmed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled site visit for a farm, proposed by a technician and gated by the governor."))
+
+  (relation :agri-technician-isco-3142/farmHasProposals
+    (:from :agri-technician-isco-3142/FarmRegistry)
+    (:to :agri-technician-isco-3142/FieldProposal)
+    (:foreign-key :agri-technician-isco-3142/entityId))
+
+  (relation :agri-technician-isco-3142/technicianSubmittedProposals
+    (:from :agri-technician-isco-3142/TechnicianProfile)
+    (:to :agri-technician-isco-3142/FieldProposal)
+    (:foreign-key :agri-technician-isco-3142/entityId))
+
+  (relation :agri-technician-isco-3142/proposalReceivedDecision
+    (:from :agri-technician-isco-3142/FieldProposal)
+    (:to :agri-technician-isco-3142/GovernorDecision)
+    (:foreign-key :agri-technician-isco-3142/entityId))
+
+  (relation :agri-technician-isco-3142/decisionTriggeredEscalation
+    (:from :agri-technician-isco-3142/GovernorDecision)
+    (:to :agri-technician-isco-3142/RiskEscalation)
+    (:foreign-key :agri-technician-isco-3142/entityId))
+
+  (relation :agri-technician-isco-3142/farmHasVisitSchedule
+    (:from :agri-technician-isco-3142/FarmRegistry)
+    (:to :agri-technician-isco-3142/SiteVisitSchedule)
+    (:foreign-key :agri-technician-isco-3142/entityId))
+
+  (action :agri-technician-isco-3142/submit-field-proposal
+    (:target :agri-technician-isco-3142/FieldProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows a technician to submit a new field proposal for a registered farm, initiating the governor gating process."))
+
+  (action :agri-technician-isco-3142/gate-proposal-decision
+    (:target :agri-technician-isco-3142/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the Technician Governor's decision on a submitted field proposal (approve, reject, or escalate)."))
+
+  (action :agri-technician-isco-3142/escalate-risk-flag
+    (:target :agri-technician-isco-3142/RiskEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises a risk escalation for a risk-critical proposal requiring human sign-off."))
+
+  (action :agri-technician-isco-3142/schedule-site-visit
+    (:target :agri-technician-isco-3142/SiteVisitSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new site visit schedule entry for a farm, pending governor confirmation."))
+
+  (action :agri-technician-isco-3142/resolve-risk-escalation
+    (:target :agri-technician-isco-3142/RiskEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an open risk escalation as resolved after human sign-off has been obtained."))
+
+)
