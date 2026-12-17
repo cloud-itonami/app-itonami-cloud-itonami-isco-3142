@@ -1,6 +1,6 @@
-export { FarmRegistry } from './objects/FarmRegistry.js';
-export { FieldProposal } from './objects/FieldProposal.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { RiskEscalation } from './objects/RiskEscalation.js';
-export { SiteVisitSchedule } from './objects/SiteVisitSchedule.js';
-export { TechnicianProfile } from './objects/TechnicianProfile.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3142ConceptNode } from './objects/Isco3142ConceptNode.js';
+export { Isco3142CrosswalkEdge } from './objects/Isco3142CrosswalkEdge.js';
+export { Isco3142Receipt } from './objects/Isco3142Receipt.js';
+export { Isco3142SchemeEntry } from './objects/Isco3142SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
