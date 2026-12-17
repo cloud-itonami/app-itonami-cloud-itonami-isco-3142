@@ -1,22 +1,16 @@
-export {
-  escalateRiskFlag,
-  gateProposalDecision,
-  resolveRiskEscalation,
-  scheduleSiteVisit,
-  submitFieldProposal,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FarmRegistry,
-  FieldProposal,
-  GovernorDecision,
-  RiskEscalation,
-  SiteVisitSchedule,
-  TechnicianProfile,
+  RepositoryAnchor,
+  Isco3142ConceptNode,
+  Isco3142CrosswalkEdge,
+  Isco3142Receipt,
+  Isco3142SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

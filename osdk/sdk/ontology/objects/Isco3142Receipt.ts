@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmRegistry } from './FarmRegistry.js';
-import type { TechnicianProfile } from './TechnicianProfile.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco3142SchemeEntry } from './Isco3142SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldProposal {
+export namespace Isco3142Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalType'
-    | 'requiresSignOff'
-    | 'riskLevel'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly decisions: GovernorDecision.ObjectSet;
-    readonly farm: $SingleLinkAccessor<FarmRegistry>;
-    readonly submittingTechnician: $SingleLinkAccessor<TechnicianProfile>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3142SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace FieldProposal {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace FieldProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresSignOff'
+     *   display name: 'ReceiptId'
      */
-    readonly requiresSignOff: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RootCid'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace FieldProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldProposal, FieldProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3142Receipt, Isco3142Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldProposal.Props = keyof FieldProposal.Props,
-  > = $Osdk.Instance<FieldProposal, OPTIONS, K>;
+    K extends keyof Isco3142Receipt.Props = keyof Isco3142Receipt.Props,
+  > = $Osdk.Instance<Isco3142Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldProposal.Props = keyof FieldProposal.Props,
+    K extends keyof Isco3142Receipt.Props = keyof Isco3142Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldProposal extends $ObjectTypeDefinition {
+export interface Isco3142Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3142Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldProposal.ObjectSet;
-    props: FieldProposal.Props;
-    linksType: FieldProposal.Links;
-    strictProps: FieldProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldProposal';
-    description: 'A proposal by a technician for a specific field action such as a site assessment, soil test, or pest risk flag.';
-    displayName: 'Field Proposal';
+    objectSet: Isco3142Receipt.ObjectSet;
+    props: Isco3142Receipt.Props;
+    linksType: Isco3142Receipt.Links;
+    strictProps: Isco3142Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3142Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3142.';
+    displayName: 'ISCO-3142 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface FieldProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      farm: $ObjectMetadata.Link<FarmRegistry, false>;
-      submittingTechnician: $ObjectMetadata.Link<TechnicianProfile, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3142SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +187,9 @@ export interface FieldProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +205,39 @@ export interface FieldProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresSignOff'
+       *   display name: 'ReceiptId'
        */
-      requiresSignOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RootCid'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface FieldProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldProposal';
+    rid: 'ri.Isco3142Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldProposal = {
+export const Isco3142Receipt = {
   type: 'object',
-  apiName: 'FieldProposal',
+  apiName: 'Isco3142Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldProposal',
+    rid: 'ri.Isco3142Receipt',
   },
-} satisfies FieldProposal & { internalDoNotUseMetadata: { rid: string } } as FieldProposal;
+} satisfies Isco3142Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3142Receipt;
